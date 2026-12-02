@@ -1,0 +1,25 @@
+services:
+  app:
+    image: nginx:alpine
+    container_name: journal-app
+    ports:
+      - "8080:80"
+    volumes:
+      - /mnt/nfs-backups:/mnt/nfs-backups
+    depends_on:
+      - db
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    container_name: journal-db
+    environment:
+      POSTGRES_DB: journal_universitaire
+      POSTGRES_USER: journal_user
+      POSTGRES_PASSWORD: changeme_journal_2026
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - /mnt/nfs-backups:/backups
+    restart: unless-stopped
+volumes:
+  pgdata:
+

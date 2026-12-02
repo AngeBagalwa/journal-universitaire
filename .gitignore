@@ -1,0 +1,7 @@
+﻿.vagrant/
+*.vmdk
+*.vmx
+*.vmsd
+*.vmxf
+*.nvram
+*.log
